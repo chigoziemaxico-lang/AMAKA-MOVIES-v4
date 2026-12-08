@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Input, Card, Row, Col, Layout, Typography, Button, Space, Carousel, Menu, Spin, message } from 'antd';
 import { SearchOutlined, PlayCircleOutlined, StarFilled, HomeOutlined, PlaySquareOutlined, VideoCameraOutlined, BookOutlined, FireOutlined, CalendarOutlined, StarOutlined, HeartOutlined, DownloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import MovieBoxAPI from '../services/api';
+import AMAKAAPI from '../services/api';
 import './Home.css';
 
 const { Header, Content, Sider } = Layout;
@@ -26,9 +26,9 @@ function Home() {
     setLoading(true);
     try {
       const [trending, latest, series] = await Promise.all([
-        MovieBoxAPI.getTrending(),
-        MovieBoxAPI.getLatestMovies(),
-        MovieBoxAPI.getTVSeries()
+        AMAKAAPI.getTrending(),
+        AMAKAAPI.getLatestMovies(),
+        AMAKAAPI.getTVSeries()
       ]);
 
       setTrendingMovies(trending);
@@ -57,7 +57,7 @@ function Home() {
     
     setSearchLoading(true);
     try {
-      const results = await MovieBoxAPI.search(query);
+      const results = await AMAKAAPI.search(query);
       setMovies(results);
     } catch (error) {
       console.error('Search error:', error);
@@ -148,13 +148,13 @@ function Home() {
   ];
 
   return (
-    <Layout className="moviebox-layout">
+    <Layout className="AMAKA-layout">
       {/* Left Sidebar */}
-      <Sider width={240} className="moviebox-sidebar">
+      <Sider width={240} className="AMAKA-sidebar">
         <div className="sidebar-header">
           <div className="sidebar-logo">
-            <img src="/logo512.png" alt="MovieBox" className="sidebar-logo-img" />
-            <span className="sidebar-logo-text">MovieBox</span>
+            <img src="/logo512.png" alt="AMAKA" className="sidebar-logo-img" />
+            <span className="sidebar-logo-text">AMAKA</span>
           </div>
         </div>
         <Menu
@@ -167,7 +167,7 @@ function Home() {
 
       {/* Main Layout */}
       <Layout className="main-layout">
-        <Header className="moviebox-header">
+        <Header className="AMAKA-header">
           <div className="header-content">
             <div className="search-container">
               <Input
@@ -184,11 +184,11 @@ function Home() {
           </div>
         </Header>
 
-      <Content className="moviebox-content">
+      <Content className="AMAKA-content">
         {loading ? (
           <div className="loading-container">
             <Spin size="large" />
-            <Text style={{ color: 'white', marginTop: 16 }}>Loading MovieBox content...</Text>
+            <Text style={{ color: 'white', marginTop: 16 }}>Loading AMAKA content...</Text>
           </div>
         ) : (
           <>

@@ -1,6 +1,6 @@
-# Contributing to MovieBox Clone
+# Contributing to AMAKA Clone
 
-Thank you for your interest in contributing to MovieBox Clone! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to AMAKA Clone! This document provides guidelines and instructions for contributing to the project.
 
 ## 🚀 Getting Started
 
@@ -19,13 +19,13 @@ Thank you for your interest in contributing to MovieBox Clone! This document pro
 
 2. **Clone your fork**
    ```bash
-   git clone https://github.com/yourusername/moviebox-clone.git
-   cd moviebox-clone
+   git clone https://github.com/yourusername/AMAKA-clone.git
+   cd AMAKA-clone
    ```
 
 3. **Add upstream remote**
    ```bash
-   git remote add upstream https://github.com/originalowner/moviebox-clone.git
+   git remote add upstream https://github.com/originalowner/AMAKA-clone.git
    ```
 
 4. **Install dependencies**
@@ -41,7 +41,7 @@ Thank you for your interest in contributing to MovieBox Clone! This document pro
 ## 📝 How to Contribute
 
 ### Reporting Bugs
-1. Check if the bug has already been reported in [Issues](https://github.com/yourusername/moviebox-clone/issues)
+1. Check if the bug has already been reported in [Issues](https://github.com/yourusername/AMAKA-clone/issues)
 2. If not, create a new issue with:
    - Clear title and description
    - Steps to reproduce
@@ -50,7 +50,7 @@ Thank you for your interest in contributing to MovieBox Clone! This document pro
    - Environment details (OS, browser, Node.js version)
 
 ### Suggesting Features
-1. Check existing [Issues](https://github.com/yourusername/moviebox-clone/issues) for similar suggestions
+1. Check existing [Issues](https://github.com/yourusername/AMAKA-clone/issues) for similar suggestions
 2. Create a new issue with:
    - Clear feature description
    - Use case and benefits
@@ -294,4 +294,4 @@ By contributing to this project, you agree that your contributions will be licen
 
 ---
 
-Thank you for contributing to MovieBox Clone! 🎬✨
+Thank you for contributing to AMAKA Clone! 🎬✨

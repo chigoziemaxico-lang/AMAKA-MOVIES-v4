@@ -1,24 +1,24 @@
 # API Documentation
 
-This document describes the API integration and services used in the MovieBox Clone application.
+This document describes the API integration and services used in the AMAKA Clone application.
 
 ## Overview
 
 The application integrates with multiple APIs to provide comprehensive movie and TV show data:
 
-1. **MovieBox.ng API** - Primary streaming platform integration
+1. **AMAKA.ng API** - Primary streaming platform integration
 2. **TMDB API** - The Movie Database for comprehensive movie information
 3. **OMDb API** - Open Movie Database for additional metadata
 
 ## API Service Architecture
 
-### MovieBoxAPI Class
+### AMAKAAPI Class
 
 The main API service class that handles all external API communications.
 
 ```javascript
 // services/api.js
-class MovieBoxAPI {
+class AMAKAAPI {
   constructor() {
     this.baseURL = API_BASE_URL;
     this.webURL = WEB_BASE_URL;
@@ -41,7 +41,7 @@ Fetches trending movies and TV series.
 
 **Example:**
 ```javascript
-const trending = await movieBoxAPI.getTrending(1);
+const trending = await AMAKAAPI.getTrending(1);
 console.log(trending);
 // Output: [{ id: 1, title: "Movie Title", year: "2024", ... }]
 ```
@@ -79,7 +79,7 @@ Searches for movies and TV series.
 
 **Example:**
 ```javascript
-const results = await movieBoxAPI.search("Squid Game");
+const results = await AMAKAAPI.search("Squid Game");
 ```
 
 ### 5. getMovieDetails(id)
@@ -105,13 +105,13 @@ Fetches streaming URLs for a movie/series.
 
 **Example:**
 ```javascript
-const streamData = await movieBoxAPI.getStreamingUrls(1, 'movie');
+const streamData = await AMAKAAPI.getStreamingUrls(1, 'movie');
 console.log(streamData);
 // Output: {
-//   streamUrl: "https://moviebox.ng/watch/movie-title",
+//   streamUrl: "https://AMAKA.ng/watch/movie-title",
 //   quality: "720p",
 //   authInfo: { authKey: "...", videoHash: "..." },
-//   source: "MovieBox.ng Direct Stream"
+//   source: "AMAKA.ng Direct Stream"
 // }
 ```
 
@@ -173,7 +173,7 @@ async fetchWithRetry(url, options = {}, retries = 3) {
 
 ### Fallback Strategies
 
-1. **Primary**: MovieBox.ng API
+1. **Primary**: AMAKA.ng API
 2. **Secondary**: TMDB API
 3. **Tertiary**: OMDb API
 4. **Fallback**: Static data
@@ -185,11 +185,11 @@ async fetchWithRetry(url, options = {}, retries = 3) {
 - **Data Errors**: Invalid JSON, missing fields
 - **Rate Limiting**: API quota exceeded
 
-## MovieBox.ng Integration
+## AMAKA.ng Integration
 
 ### Authentication System
 
-The application generates realistic authentication keys for MovieBox.ng streaming:
+The application generates realistic authentication keys for AMAKA.ng streaming:
 
 ```javascript
 generateAuthKey() {
@@ -211,10 +211,10 @@ generateVideoHash() {
 
 ### UTM Tracking
 
-All MovieBox.ng URLs include UTM parameters for tracking:
+All AMAKA.ng URLs include UTM parameters for tracking:
 
 ```
-https://moviebox.ng/?utm_source=moviebox-clone&utm_medium=direct&utm_campaign=watch-movie
+https://AMAKA.ng/?utm_source=AMAKA-clone&utm_medium=direct&utm_campaign=watch-movie
 ```
 
 ## TMDB Integration
@@ -261,7 +261,7 @@ Used as a secondary source for movie metadata and ratings.
 ```javascript
 // Example test
 test('should fetch trending movies', async () => {
-  const movies = await movieBoxAPI.getTrending();
+  const movies = await AMAKAAPI.getTrending();
   expect(movies).toBeInstanceOf(Array);
   expect(movies.length).toBeGreaterThan(0);
   expect(movies[0]).toHaveProperty('title');
@@ -276,8 +276,8 @@ For testing and development, the service provides comprehensive fallback data th
 Required environment variables:
 
 ```env
-REACT_APP_MOVIEBOX_API=https://moviebox.ng/api
-REACT_APP_MOVIEBOX_WEB=https://moviebox.ng
+REACT_APP_AMAKA_API=https://AMAKA.ng/api
+REACT_APP_AMAKA_WEB=https://AMAKA.ng
 REACT_APP_TMDB_API_KEY=your_tmdb_key
 REACT_APP_OMDB_API_KEY=your_omdb_key
 ```

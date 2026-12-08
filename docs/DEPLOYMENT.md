@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This guide covers different deployment options for the MovieBox Clone application.
+This guide covers different deployment options for the AMAKA Clone application.
 
 ## 🚀 Quick Deployment Options
 
@@ -86,8 +86,8 @@ Create `netlify.toml` in your project root:
 ### Step 4: Configure Environment Variables
 In Netlify dashboard → Site settings → Environment variables:
 ```
-REACT_APP_MOVIEBOX_API=https://moviebox.ng/api
-REACT_APP_MOVIEBOX_WEB=https://moviebox.ng
+REACT_APP_AMAKA_API=https://AMAKA.ng/api
+REACT_APP_AMAKA_WEB=https://AMAKA.ng
 REACT_APP_TMDB_API_KEY=your_key_here
 REACT_APP_ENV=production
 ```
@@ -151,7 +151,7 @@ npm install --save-dev gh-pages
 ### Step 2: Update package.json
 ```json
 {
-  "homepage": "https://yourusername.github.io/moviebox-clone",
+  "homepage": "https://yourusername.github.io/AMAKA-clone",
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
@@ -217,8 +217,8 @@ http {
 
 ### Build and Run
 ```bash
-docker build -t moviebox-clone .
-docker run -p 3000:80 moviebox-clone
+docker build -t AMAKA-clone .
+docker run -p 3000:80 AMAKA-clone
 ```
 
 ## ☁️ AWS S3 + CloudFront Deployment
@@ -230,13 +230,13 @@ npm run build
 
 ### Step 2: Create S3 Bucket
 ```bash
-aws s3 mb s3://your-moviebox-clone-bucket
-aws s3 website s3://your-moviebox-clone-bucket --index-document index.html --error-document index.html
+aws s3 mb s3://your-AMAKA-clone-bucket
+aws s3 website s3://your-AMAKA-clone-bucket --index-document index.html --error-document index.html
 ```
 
 ### Step 3: Upload Files
 ```bash
-aws s3 sync build/ s3://your-moviebox-clone-bucket --delete
+aws s3 sync build/ s3://your-AMAKA-clone-bucket --delete
 ```
 
 ### Step 4: Create CloudFront Distribution
@@ -249,8 +249,8 @@ aws cloudfront create-distribution --distribution-config file://cloudfront-confi
 ### Production Environment Variables
 ```env
 # Production API endpoints
-REACT_APP_MOVIEBOX_API=https://moviebox.ng/api
-REACT_APP_MOVIEBOX_WEB=https://moviebox.ng
+REACT_APP_AMAKA_API=https://AMAKA.ng/api
+REACT_APP_AMAKA_WEB=https://AMAKA.ng
 REACT_APP_ENV=production
 
 # API Keys (keep secure)
@@ -259,7 +259,7 @@ REACT_APP_OMDB_API_KEY=your_production_key
 
 # Analytics
 REACT_APP_GOOGLE_ANALYTICS_ID=GA-XXXXXXXXX
-REACT_APP_UTM_SOURCE=moviebox-clone
+REACT_APP_UTM_SOURCE=AMAKA-clone
 
 # CDN URLs (if using)
 REACT_APP_IMAGE_CDN=https://your-cdn.com/images
@@ -269,7 +269,7 @@ REACT_APP_VIDEO_CDN=https://your-cdn.com/videos
 ### Staging Environment
 ```env
 REACT_APP_ENV=staging
-REACT_APP_MOVIEBOX_API=https://staging-moviebox.ng/api
+REACT_APP_AMAKA_API=https://staging-AMAKA.ng/api
 # ... other staging-specific variables
 ```
 
@@ -315,7 +315,7 @@ if ('serviceWorker' in navigator) {
   script-src 'self' 'unsafe-inline' https://www.google-analytics.com;
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: https:;
-  connect-src 'self' https://api.themoviedb.org https://moviebox.ng;
+  connect-src 'self' https://api.themoviedb.org https://AMAKA.ng;
 ">
 ```
 

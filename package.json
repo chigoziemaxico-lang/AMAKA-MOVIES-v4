@@ -1,11 +1,11 @@
 {
-  "name": "moviebox-clone",
+  "name": "AMAKA-clone",
   "version": "1.0.0",
-  "description": "A modern, responsive movie streaming platform clone built with React and Ant Design, featuring integration with MovieBox.ng",
+  "description": "A modern, responsive movie streaming platform clone built with React and Ant Design, featuring integration with AMAKA.ng",
   "private": false,
   "keywords": [
     "react",
-    "moviebox",
+    "AMAKA",
     "streaming",
     "movies",
     "tv-series",
@@ -22,12 +22,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/moviebox-clone.git"
+    "url": "https://github.com/yourusername/AMAKA-clone.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/moviebox-clone/issues"
+    "url": "https://github.com/yourusername/AMAKA-clone/issues"
   },
-  "homepage": "https://yourusername.github.io/moviebox-clone",
+  "homepage": "https://yourusername.github.io/AMAKA-clone",
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",

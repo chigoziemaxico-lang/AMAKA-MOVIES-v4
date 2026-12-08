@@ -30,7 +30,7 @@ A clear and concise description of what actually happened.
 - Screen Resolution: [e.g. 1920x1080, 1366x768]
 
 ## 🌐 Environment
-- MovieBox Clone Version: [e.g. v1.0.0]
+- AMAKA Clone Version: [e.g. v1.0.0]
 - Node.js Version: [e.g. 18.12.0]
 - npm Version: [e.g. 8.19.2]
 

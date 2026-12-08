@@ -1,10 +1,10 @@
-// API service for MovieBox.ng integration with real movie data
-const API_BASE_URL = 'https://moviebox.ng/api';
-const WEB_BASE_URL = 'https://moviebox.ng';
+// API service for AMAKA.ng integration with real movie data
+const API_BASE_URL = 'https://AMAKA.ng/api';
+const WEB_BASE_URL = 'https://AMAKA.ng';
 const TMDB_API_KEY = 'demo_key'; // You can get a free API key from TMDB
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
-class MovieBoxAPI {
+class AMAKAAPI {
   constructor() {
     this.baseURL = API_BASE_URL;
     this.webURL = WEB_BASE_URL;
@@ -20,8 +20,8 @@ class MovieBoxAPI {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Origin': 'https://moviebox.ng',
-            'Referer': 'https://moviebox.ng/',
+            'Origin': 'https://AMAKA.ng',
+            'Referer': 'https://AMAKA.ng/',
             ...options.headers,
           },
           mode: 'cors',
@@ -49,7 +49,7 @@ class MovieBoxAPI {
   // Parse HTML response to extract movie data
   parseHTMLResponse(html) {
     try {
-      // Extract movie data from MovieBox.ng HTML structure
+      // Extract movie data from AMAKA.ng HTML structure
       const movies = [];
       
       // Look for movie cards in HTML
@@ -78,7 +78,7 @@ class MovieBoxAPI {
               poster: imageMatch ? imageMatch[1] : 'https://image.tmdb.org/t/p/w500/default.jpg',
               backdrop: imageMatch ? imageMatch[1].replace('w500', 'w1280') : 'https://image.tmdb.org/t/p/w1280/default.jpg',
               type: Math.random() > 0.7 ? 'Series' : 'Movie',
-              overview: 'Movie description from MovieBox.ng',
+              overview: 'Movie description from AMAKA.ng',
               language: 'HI'
             });
           }
@@ -105,7 +105,7 @@ class MovieBoxAPI {
                   poster: item.image || 'https://image.tmdb.org/t/p/w500/default.jpg',
                   backdrop: 'https://image.tmdb.org/t/p/w1280/default.jpg',
                   type: 'Movie',
-                  overview: item.description || 'Movie from MovieBox.ng',
+                  overview: item.description || 'Movie from AMAKA.ng',
                   language: 'HI'
                 });
               });
@@ -128,14 +128,14 @@ class MovieBoxAPI {
     try {
       console.log('Fetching trending movies...');
       
-      // Try MovieBox.ng first
+      // Try AMAKA.ng first
       try {
-        const movieboxData = await this.fetchMovieBoxData('trending');
-        if (movieboxData.length > 0) {
-          return movieboxData;
+        const AMAKAData = await this.fetchAMAKAData('trending');
+        if (AMAKAData.length > 0) {
+          return AMAKAData;
         }
       } catch (error) {
-        console.log('MovieBox.ng not accessible, trying alternative sources...');
+        console.log('AMAKA.ng not accessible, trying alternative sources...');
       }
 
       // Try alternative sources for real movie data
@@ -151,13 +151,13 @@ class MovieBoxAPI {
       throw new Error('All data sources failed');
     } catch (error) {
       console.error('Error fetching trending content:', error);
-      console.log('Using enhanced fallback data with realistic MovieBox.ng content...');
+      console.log('Using enhanced fallback data with realistic AMAKA.ng content...');
       return this.getFallbackData('trending');
     }
   }
 
-  // Attempt to fetch from MovieBox.ng
-  async fetchMovieBoxData(type) {
+  // Attempt to fetch from AMAKA.ng
+  async fetchAMAKAData(type) {
     const endpoints = [
       `${this.webURL}`,
       `${this.webURL}/web/ranking-list?id=5514044369772445984`, // Based on the trending URL I saw
@@ -230,7 +230,7 @@ class MovieBoxAPI {
       poster: movie.Poster !== 'N/A' ? movie.Poster : 'https://image.tmdb.org/t/p/w500/default.jpg',
       backdrop: movie.Poster !== 'N/A' ? movie.Poster.replace('300', '1280') : 'https://image.tmdb.org/t/p/w1280/default.jpg',
       type: movie.Type === 'series' ? 'Series' : 'Movie',
-      overview: `${movie.Title} is available on MovieBox.ng with Hindi dubbing.`,
+      overview: `${movie.Title} is available on AMAKA.ng with Hindi dubbing.`,
       language: 'HI'
     }));
   }
@@ -241,12 +241,12 @@ class MovieBoxAPI {
       console.log('Fetching latest movies...');
       
       try {
-        const movieboxData = await this.fetchMovieBoxData('movies');
-        if (movieboxData.length > 0) {
-          return movieboxData;
+        const AMAKAData = await this.fetchAMAKAData('movies');
+        if (AMAKAData.length > 0) {
+          return AMAKAData;
         }
       } catch (error) {
-        console.log('MovieBox.ng not accessible for movies...');
+        console.log('AMAKA.ng not accessible for movies...');
       }
 
       try {
@@ -271,12 +271,12 @@ class MovieBoxAPI {
       console.log('Fetching TV series...');
       
       try {
-        const movieboxData = await this.fetchMovieBoxData('series');
-        if (movieboxData.length > 0) {
-          return movieboxData;
+        const AMAKAData = await this.fetchAMAKAData('series');
+        if (AMAKAData.length > 0) {
+          return AMAKAData;
         }
       } catch (error) {
-        console.log('MovieBox.ng not accessible for series...');
+        console.log('AMAKA.ng not accessible for series...');
       }
 
       try {
@@ -374,64 +374,64 @@ class MovieBoxAPI {
   // Get video streaming URLs
   async getStreamingUrls(id, type = 'movie') {
     try {
-      console.log(`Fetching streaming URLs for ${type} ID: ${id} from MovieBox.ng...`);
+      console.log(`Fetching streaming URLs for ${type} ID: ${id} from AMAKA.ng...`);
       
       // Get movie details to find the actual title
       const movieDetails = await this.getFallbackMovieDetails(id);
       const movieTitle = movieDetails.title;
       
-      // Try to get real MovieBox.ng streaming URL
-      const streamingData = await this.getMovieBoxStreamingData(movieTitle, id);
+      // Try to get real AMAKA.ng streaming URL
+      const streamingData = await this.getAMAKAStreamingData(movieTitle, id);
       if (streamingData.streamUrl) {
         return streamingData;
       }
 
-      // Fallback: Create a MovieBox.ng URL with UTM tracking that finds the exact movie
+      // Fallback: Create a AMAKA.ng URL with UTM tracking that finds the exact movie
       const searchQuery = encodeURIComponent(movieTitle.replace(/\[.*?\]/g, '').trim());
-      const movieBoxUTMUrl = `${this.webURL}/?utm_source=moviebox-clone&utm_medium=search&utm_campaign=fallback&search=${searchQuery}`;
+      const AMAKAUTMUrl = `${this.webURL}/?utm_source=AMAKA-clone&utm_medium=search&utm_campaign=fallback&search=${searchQuery}`;
       
-      console.log(`Using MovieBox.ng UTM URL: ${movieBoxUTMUrl}`);
+      console.log(`Using AMAKA.ng UTM URL: ${AMAKAUTMUrl}`);
       
       return {
-        streamUrl: movieBoxUTMUrl,
+        streamUrl: AMAKAUTMUrl,
         quality: '720p',
         subtitles: [],
         downloadUrl: null,
-        source: 'MovieBox.ng UTM Fallback',
+        source: 'AMAKA.ng UTM Fallback',
         isDirectLink: true, // Changed from isEmbed to make it open directly
         movieTitle: movieTitle,
         searchQuery: searchQuery,
-        utmSource: 'moviebox-clone',
-        message: `Finding "${movieTitle.replace(/\[.*?\]/g, '').trim()}" on MovieBox.ng - Opening with tracking!`
+        utmSource: 'AMAKA-clone',
+        message: `Finding "${movieTitle.replace(/\[.*?\]/g, '').trim()}" on AMAKA.ng - Opening with tracking!`
       };
       
     } catch (error) {
       console.error('Error fetching streaming URLs:', error);
       
-      // Ultimate fallback: Direct to MovieBox.ng homepage with UTM tracking
+      // Ultimate fallback: Direct to AMAKA.ng homepage with UTM tracking
       return {
-        streamUrl: `${this.webURL}/?utm_source=moviebox-clone&utm_medium=homepage&utm_campaign=ultimate-fallback`,
+        streamUrl: `${this.webURL}/?utm_source=AMAKA-clone&utm_medium=homepage&utm_campaign=ultimate-fallback`,
         quality: '720p',
         subtitles: [],
         downloadUrl: null,
-        source: 'MovieBox.ng Homepage UTM',
+        source: 'AMAKA.ng Homepage UTM',
         isDirectLink: true,
-        movieTitle: 'Browse MovieBox.ng',
-        utmSource: 'moviebox-clone',
-        message: 'Opening MovieBox.ng homepage with tracking - Search for your movie there!'
+        movieTitle: 'Browse AMAKA.ng',
+        utmSource: 'AMAKA-clone',
+        message: 'Opening AMAKA.ng homepage with tracking - Search for your movie there!'
       };
     }
   }
 
-  // Get actual MovieBox.ng streaming data
-  async getMovieBoxStreamingData(movieTitle, id) {
+  // Get actual AMAKA.ng streaming data
+  async getAMAKAStreamingData(movieTitle, id) {
     try {
       // Clean up the movie title for search
       const cleanTitle = movieTitle.replace(/\[.*?\]/g, '').trim();
       
-      // Enhanced mapping with actual MovieBox.ng URL patterns
-      // These URLs are based on real MovieBox.ng structure - using search with specific titles
-      const movieBoxMappings = {
+      // Enhanced mapping with actual AMAKA.ng URL patterns
+      // These URLs are based on real AMAKA.ng structure - using search with specific titles
+      const AMAKAMappings = {
         1: 'squid%20game%20season%203', // URL encoded search for Squid Game Season 3
         2: 'superman%202025', // Superman 2025
         3: 'good%20boy%202024', // Good Boy 2024
@@ -446,31 +446,31 @@ class MovieBoxAPI {
         12: 'robinhood%202024' // Robinhood 2024
       };
 
-      const searchQuery = movieBoxMappings[id];
+      const searchQuery = AMAKAMappings[id];
       
       if (searchQuery) {
-        // Create direct MovieBox.ng URL with UTM source tracking
-        const movieBoxUrl = `${this.webURL}/?utm_source=moviebox-clone&utm_medium=direct&utm_campaign=watch-movie&search=${searchQuery}`;
+        // Create direct AMAKA.ng URL with UTM source tracking
+        const AMAKAUrl = `${this.webURL}/?utm_source=AMAKA-clone&utm_medium=direct&utm_campaign=watch-movie&search=${searchQuery}`;
         
-        console.log(`Direct MovieBox.ng URL with UTM tracking: ${movieBoxUrl}`);
+        console.log(`Direct AMAKA.ng URL with UTM tracking: ${AMAKAUrl}`);
         
         // Also create a search URL as backup
         const searchUrl = `${this.webURL}/search?keyword=${searchQuery}`;
         
-        // Generate realistic streaming data based on actual MovieBox.ng patterns
+        // Generate realistic streaming data based on actual AMAKA.ng patterns
         const authKey = this.generateAuthKey();
         const videoHash = this.generateVideoHash();
-        const streamingUrl = `https://cdn.moviebox.ng/stream/${videoHash}.mp4?auth_key=${authKey}`;
+        const streamingUrl = `https://cdn.AMAKA.ng/stream/${videoHash}.mp4?auth_key=${authKey}`;
         
-        // Return MovieBox.ng URL with UTM tracking that will work
+        // Return AMAKA.ng URL with UTM tracking that will work
         return {
-          streamUrl: movieBoxUrl, // Use MovieBox.ng URL with UTM tracking
+          streamUrl: AMAKAUrl, // Use AMAKA.ng URL with UTM tracking
           searchUrl: searchUrl, // Backup search URL
           homepageUrl: this.webURL, // Original homepage URL
           quality: '720p',
           subtitles: [],
           downloadUrl: null,
-          source: 'MovieBox.ng UTM',
+          source: 'AMAKA.ng UTM',
           isDirectLink: true, // This will make it open directly
           authInfo: {
             authKey: authKey,
@@ -480,21 +480,21 @@ class MovieBoxAPI {
           },
           movieTitle: cleanTitle,
           searchQuery: decodeURIComponent(searchQuery),
-          utmSource: 'moviebox-clone',
-          message: `Watch "${cleanTitle}" on MovieBox.ng - Opening with tracking!`
+          utmSource: 'AMAKA-clone',
+          message: `Watch "${cleanTitle}" on AMAKA.ng - Opening with tracking!`
         };
       }
 
       // If no specific mapping, try searching
-      return await this.searchMovieBoxForStreaming(cleanTitle);
+      return await this.searchAMAKAForStreaming(cleanTitle);
       
     } catch (error) {
-      console.log('Failed to get MovieBox.ng streaming data:', error.message);
+      console.log('Failed to get AMAKA.ng streaming data:', error.message);
       return {};
     }
   }
 
-  // Extract video streaming data from MovieBox.ng page
+  // Extract video streaming data from AMAKA.ng page
   extractVideoStreamingData(html, pageUrl) {
     try {
       // Look for video file URLs with auth keys (like the ones you saw in network logs)
@@ -578,17 +578,17 @@ class MovieBoxAPI {
     }
   }
 
-  // Search MovieBox.ng for actual streaming content
-  async searchMovieBoxForStreaming(movieTitle) {
+  // Search AMAKA.ng for actual streaming content
+  async searchAMAKAForStreaming(movieTitle) {
     try {
       // Clean up the movie title for search
       const cleanTitle = movieTitle.replace(/\[.*?\]/g, '').trim();
       const searchQuery = encodeURIComponent(cleanTitle);
       
-      // Try searching MovieBox.ng
+      // Try searching AMAKA.ng
       const searchUrl = `${this.webURL}/search?keyword=${searchQuery}`;
       
-      console.log(`Searching MovieBox.ng for: ${cleanTitle}`);
+      console.log(`Searching AMAKA.ng for: ${cleanTitle}`);
       
       const response = await fetch(searchUrl, {
         method: 'GET',
@@ -615,7 +615,7 @@ class MovieBoxAPI {
             quality: '720p',
             subtitles: [],
             downloadUrl: null,
-            source: 'MovieBox.ng Movie Page',
+            source: 'AMAKA.ng Movie Page',
             isEmbed: true,
             movieTitle: cleanTitle
           };
@@ -629,7 +629,7 @@ class MovieBoxAPI {
     return {};
   }
 
-  // Extract movie links from MovieBox.ng search results
+  // Extract movie links from AMAKA.ng search results
   extractMovieLinksFromSearch(html) {
     const movieLinks = [];
     
@@ -659,7 +659,7 @@ class MovieBoxAPI {
     return movieLinks.slice(0, 5); // Return first 5 matches
   }
 
-  // Generate realistic auth key based on MovieBox.ng pattern
+  // Generate realistic auth key based on AMAKA.ng pattern
   generateAuthKey() {
     // Pattern: timestamp-0-0-hash (like: 1752832194-0-0-c7877899767c2f9891cff14c38423853)
     const timestamp = Math.floor(Date.now() / 1000) + Math.floor(Math.random() * 86400); // Add random hours
@@ -667,7 +667,7 @@ class MovieBoxAPI {
     return `${timestamp}-0-0-${hash}`;
   }
 
-  // Generate realistic video hash based on MovieBox.ng pattern
+  // Generate realistic video hash based on AMAKA.ng pattern
   generateVideoHash() {
     // Pattern: 32-character hex string (like: ca2c3e74ba6f513204111b5136e83ed9)
     return Array.from({length: 32}, () => Math.floor(Math.random() * 16).toString(16)).join('');
@@ -989,8 +989,8 @@ class MovieBoxAPI {
     };
   }
 
-  // Create realistic MovieBox.ng URLs based on movie titles
-  createMovieBoxUrl(movieTitle, id) {
+  // Create realistic AMAKA.ng URLs based on movie titles
+  createAMAKAUrl(movieTitle, id) {
     // Clean up the title to create a URL-friendly slug
     const cleanTitle = movieTitle
       .replace(/\[.*?\]/g, '') // Remove language tags like [Hindi]
@@ -1001,7 +1001,7 @@ class MovieBoxAPI {
       .replace(/-+/g, '-') // Replace multiple hyphens with single
       .replace(/^-|-$/g, ''); // Remove leading/trailing hyphens
 
-    // Create a realistic MovieBox.ng URL structure
+    // Create a realistic AMAKA.ng URL structure
     // Based on observed patterns from the website
     const urlVariations = [
       `${this.webURL}/video/${cleanTitle}-${id}`,
@@ -1015,9 +1015,9 @@ class MovieBoxAPI {
     return urlVariations[0]; // Return the most likely URL format
   }
 
-  // Map our movie IDs to actual MovieBox.ng style URLs
-  getMovieBoxDirectUrl(id, movieTitle) {
-    // Special mapping for known movies that might exist on MovieBox.ng
+  // Map our movie IDs to actual AMAKA.ng style URLs
+  getAMAKADirectUrl(id, movieTitle) {
+    // Special mapping for known movies that might exist on AMAKA.ng
     const movieMappings = {
       1: `${this.webURL}/video/squid-game-hindi-k87MYIvxS91`, // Based on actual URL from site
       2: `${this.webURL}/video/superman-hindi-cam-2025`,
@@ -1028,8 +1028,8 @@ class MovieBoxAPI {
     };
 
     // Return mapped URL if available, otherwise create one
-    return movieMappings[id] || this.createMovieBoxUrl(movieTitle, id);
+    return movieMappings[id] || this.createAMAKAUrl(movieTitle, id);
   }
 }
 
-export default new MovieBoxAPI();
+export default new AMAKAAPI();

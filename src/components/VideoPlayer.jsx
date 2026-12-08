@@ -39,15 +39,15 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
         setActualStreamUrl(streamData.streamUrl);
         console.log('Using direct video stream:', streamData.streamUrl);
       } else if (streamData.isDirectLink) {
-        // Direct link to MovieBox.ng movie page - open in new tab
+        // Direct link to AMAKA.ng movie page - open in new tab
         console.log('Direct link detected, will open in new tab:', streamData.streamUrl);
         setUseEmbed(true); // Use embed container but with special handling
         setActualStreamUrl(streamData.streamUrl);
       } else if (streamData.isEmbed || streamData.source?.includes('Search') || streamData.source?.includes('Homepage')) {
-        // Embedded MovieBox.ng page
+        // Embedded AMAKA.ng page
         setUseEmbed(true);
         setActualStreamUrl(streamData.streamUrl);
-        console.log('Using embedded MovieBox.ng page:', streamData.streamUrl);
+        console.log('Using embedded AMAKA.ng page:', streamData.streamUrl);
       } else {
         // Try direct video first, fallback to embed
         setUseEmbed(false);
@@ -80,9 +80,9 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
       if (!useEmbed && streamData && !streamData.isDirectStream) {
         console.log('Direct video failed, switching to embedded player...');
         setUseEmbed(true);
-        message.warning('Switching to MovieBox.ng embedded player...');
+        message.warning('Switching to AMAKA.ng embedded player...');
       } else {
-        message.error('Unable to load video. Please try accessing MovieBox.ng directly.');
+        message.error('Unable to load video. Please try accessing AMAKA.ng directly.');
       }
     };
 
@@ -206,12 +206,12 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
       {useEmbed ? (
         <div className="embed-container">
           {streamData?.isDirectLink ? (
-            // Special handling for direct links - show a big "Watch on MovieBox.ng" button
+            // Special handling for direct links - show a big "Watch on AMAKA.ng" button
             <div className="direct-link-container">
               <div className="direct-link-content">
                 <h3 className="direct-link-title">🎬 Ready to Watch!</h3>
                 <p className="direct-link-message">
-                  {streamData.message || `Watch "${streamData.movieTitle}" on MovieBox.ng`}
+                  {streamData.message || `Watch "${streamData.movieTitle}" on AMAKA.ng`}
                 </p>
                 {streamData?.utmSource && (
                   <div className="utm-info">
@@ -233,11 +233,11 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
                     size="large" 
                     className="watch-now-btn primary"
                     onClick={() => {
-                      console.log('Opening MovieBox.ng in new tab:', actualStreamUrl);
+                      console.log('Opening AMAKA.ng in new tab:', actualStreamUrl);
                       window.open(actualStreamUrl, '_blank', 'noopener,noreferrer');
                     }}
                   >
-                    � Find & Watch on MovieBox.ng
+                    � Find & Watch on AMAKA.ng
                   </Button>
                   
                   {streamData?.homepageUrl && (
@@ -246,11 +246,11 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
                       size="large" 
                       className="watch-now-btn secondary"
                       onClick={() => {
-                        console.log('Opening MovieBox.ng homepage:', streamData.homepageUrl);
+                        console.log('Opening AMAKA.ng homepage:', streamData.homepageUrl);
                         window.open(streamData.homepageUrl, '_blank', 'noopener,noreferrer');
                       }}
                     >
-                      🏠 Browse MovieBox.ng
+                      🏠 Browse AMAKA.ng
                     </Button>
                   )}
                   
@@ -269,7 +269,7 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
                   )}
                 </div>
                 <p className="direct-link-note">
-                  Click the first button to search for this movie on MovieBox.ng, or browse their homepage.
+                  Click the first button to search for this movie on AMAKA.ng, or browse their homepage.
                 </p>
               </div>
             </div>
@@ -286,7 +286,7 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
               {streamData?.authInfo && (
                 <div className="auth-info">
                   <Text className="auth-info-text">
-                    🔐 Authenticated Stream | Source: {streamData.source || 'MovieBox.ng'} | 
+                    🔐 Authenticated Stream | Source: {streamData.source || 'AMAKA.ng'} | 
                     Auth Key: {streamData.authInfo.authKey?.substring(0, 10)}...
                   </Text>
                 </div>
@@ -301,12 +301,12 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
                 allow="autoplay; encrypted-media; fullscreen"
                 onLoad={() => {
                   setIsLoading(false);
-                  console.log('MovieBox.ng embed loaded successfully');
+                  console.log('AMAKA.ng embed loaded successfully');
                 }}
                 onError={(e) => {
                   console.error('Iframe loading error:', e);
                   setIsLoading(false);
-                  message.error('Failed to load MovieBox.ng player. Try accessing the site directly.');
+                  message.error('Failed to load AMAKA.ng player. Try accessing the site directly.');
                 }}
               />
             </>
@@ -322,7 +322,7 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
           crossOrigin="anonymous"
           onError={(e) => {
             console.error('Video error:', e);
-            message.warning('Direct video failed, switching to MovieBox.ng player...');
+            message.warning('Direct video failed, switching to AMAKA.ng player...');
             setUseEmbed(true);
             setIsLoading(true);
           }}
@@ -344,7 +344,7 @@ function VideoPlayer({ movieId, streamUrl, title, subtitles = [], streamData }) 
         <div className="video-loading">
           <div className="loading-spinner"></div>
           <Text style={{ color: 'white', marginTop: 16 }}>
-            {useEmbed ? 'Loading MovieBox.ng player...' : 'Loading video...'}
+            {useEmbed ? 'Loading AMAKA.ng player...' : 'Loading video...'}
           </Text>
         </div>
       )}

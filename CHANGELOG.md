@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the MovieBox Clone project will be documented in this file.
+All notable changes to the AMAKA Clone project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -17,16 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2025-01-19
 
 ### Added
-- ✅ Initial release of MovieBox Clone
+- ✅ Initial release of AMAKA Clone
 - ✅ React 19.1.0 with modern hooks and components
 - ✅ Ant Design 5.26.5 UI framework integration
-- ✅ MovieBox.ng API integration for streaming
+- ✅ AMAKA.ng API integration for streaming
 - ✅ Custom VideoPlayer component with multiple source support
 - ✅ Responsive design for desktop, tablet, and mobile
 - ✅ Movie search functionality with real-time results
 - ✅ Homepage with trending movies and series
 - ✅ Movie details page with full information
-- ✅ Direct streaming with MovieBox.ng authentication
+- ✅ Direct streaming with AMAKA.ng authentication
 - ✅ UTM tracking for analytics
 - ✅ Fallback API support (TMDB, OMDb)
 - ✅ Error handling and loading states
@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ✅ Cross-browser compatibility
 
 ### Features
-- **🎥 Video Streaming**: Direct integration with MovieBox.ng for seamless movie watching
+- **🎥 Video Streaming**: Direct integration with AMAKA.ng for seamless movie watching
 - **🔍 Search Engine**: Advanced search with filters and suggestions
 - **📱 Responsive Layout**: Mobile-first design with touch-friendly controls
 - **🎨 Modern UI**: Clean interface with smooth animations and transitions
@@ -76,7 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Pre-release Development
 - **v0.9.0** - Beta testing phase with core functionality
 - **v0.8.0** - VideoPlayer component implementation
-- **v0.7.0** - MovieBox.ng API integration
+- **v0.7.0** - AMAKA.ng API integration
 - **v0.6.0** - Responsive design implementation
 - **v0.5.0** - Search functionality
 - **v0.4.0** - Movie details page
@@ -90,11 +90,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### v1.0.0 - "Initial Launch" 🚀
 
-This is the first stable release of MovieBox Clone! After months of development, we're excited to bring you a modern, responsive movie streaming platform that integrates seamlessly with MovieBox.ng.
+This is the first stable release of AMAKA Clone! After months of development, we're excited to bring you a modern, responsive movie streaming platform that integrates seamlessly with AMAKA.ng.
 
 **Key Highlights:**
 - Complete React-based application with modern architecture
-- Direct integration with MovieBox.ng for authentic streaming experience
+- Direct integration with AMAKA.ng for authentic streaming experience
 - Beautiful, responsive UI inspired by leading streaming platforms
 - Comprehensive search and discovery features
 - Secure, authenticated video streaming
@@ -138,16 +138,16 @@ This is the first stable release of MovieBox Clone! After months of development,
 
 ## Support and Feedback
 
-We're continuously working to improve MovieBox Clone. If you encounter any issues or have suggestions:
+We're continuously working to improve AMAKA Clone. If you encounter any issues or have suggestions:
 
-- 🐛 **Bug Reports**: [Create an issue](https://github.com/yourusername/moviebox-clone/issues)
-- 💡 **Feature Requests**: [Submit a feature request](https://github.com/yourusername/moviebox-clone/issues)
-- 💬 **General Discussion**: [Join our discussions](https://github.com/yourusername/moviebox-clone/discussions)
+- 🐛 **Bug Reports**: [Create an issue](https://github.com/yourusername/AMAKA-clone/issues)
+- 💡 **Feature Requests**: [Submit a feature request](https://github.com/yourusername/AMAKA-clone/issues)
+- 💬 **General Discussion**: [Join our discussions](https://github.com/yourusername/AMAKA-clone/discussions)
 - 📧 **Direct Contact**: your-email@example.com
 
 ---
 
-**Thank you for using MovieBox Clone!** 🎬✨
+**Thank you for using AMAKA Clone!** 🎬✨
 
-[Unreleased]: https://github.com/yourusername/moviebox-clone/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/moviebox-clone/releases/tag/v1.0.0
+[Unreleased]: https://github.com/yourusername/AMAKA-clone/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/yourusername/AMAKA-clone/releases/tag/v1.0.0

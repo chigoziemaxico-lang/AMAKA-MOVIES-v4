@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Layout, Button, Typography, Space, Tag, Spin, message } from "antd";
 import { ArrowLeftOutlined, PlayCircleOutlined, StarFilled } from '@ant-design/icons';
 import VideoPlayer from '../components/VideoPlayer';
-import MovieBoxAPI from '../services/api';
+import AMAKAAPI from '../services/api';
 import './Movie.css';
 
 const { Header, Content } = Layout;
@@ -24,7 +24,7 @@ function Movie() {
     const loadMovieDetails = async () => {
         setLoading(true);
         try {
-            const movieDetails = await MovieBoxAPI.getMovieDetails(id);
+            const movieDetails = await AMAKAAPI.getMovieDetails(id);
             if (movieDetails) {
                 setMovie(movieDetails);
             } else {
@@ -56,7 +56,7 @@ function Movie() {
     const handlePlayMovie = async () => {
         try {
             setLoading(true);
-            const streamingData = await MovieBoxAPI.getStreamingUrls(id, movie.type.toLowerCase());
+            const streamingData = await AMAKAAPI.getStreamingUrls(id, movie.type.toLowerCase());
             setStreamData(streamingData);
             setShowPlayer(true);
             message.success('Loading video player...');

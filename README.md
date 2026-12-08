@@ -1,12 +1,12 @@
-# 🎬 MovieBox Clone
+# 🎬 AMAKA Clone
 
-A modern, responsive movie streaming platform clone built with React and Ant Design, featuring integration with MovieBox.ng for seamless movie watching experience.
+A modern, responsive movie streaming platform clone built with React and Ant Design, featuring integration with AMAKA.ng for seamless movie watching experience.
 
 
 
 ## 🌟 Features
 
-- **🎥 Movie Streaming**: Direct integration with MovieBox.ng for watching movies
+- **🎥 Movie Streaming**: Direct integration with AMAKA.ng for watching movies
 - **🔍 Advanced Search**: Search for movies and TV series with real-time results
 - **📱 Responsive Design**: Optimized for desktop, tablet, and mobile devices
 - **🎨 Modern UI**: Clean, Netflix-inspired interface with smooth animations
@@ -26,7 +26,7 @@ A modern, responsive movie streaming platform clone built with React and Ant Des
 - **Axios 1.10.0** - Promise-based HTTP client
 
 ### Backend Integration
-- **MovieBox.ng API** - Primary movie data source
+- **AMAKA.ng API** - Primary movie data source
 - **TMDB API** - Fallback movie database
 - **OMDb API** - Additional movie information
 
@@ -47,8 +47,8 @@ Before running this project, make sure you have:
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/moviebox-clone.git
-cd moviebox-clone
+git clone https://github.com/yourusername/AMAKA-clone.git
+cd AMAKA-clone
 ```
 
 ### 2. Install dependencies
@@ -59,8 +59,8 @@ npm install
 ### 3. Environment Configuration
 Create a `.env` file in the root directory:
 ```env
-REACT_APP_MOVIEBOX_API=https://moviebox.ng/api
-REACT_APP_MOVIEBOX_WEB=https://moviebox.ng
+REACT_APP_AMAKA_API=https://AMAKA.ng/api
+REACT_APP_AMAKA_WEB=https://AMAKA.ng
 REACT_APP_TMDB_API_KEY=your_tmdb_api_key_here
 REACT_APP_OMDB_API_KEY=your_omdb_api_key_here
 ```
@@ -75,7 +75,7 @@ The application will open at `http://localhost:3000`
 ## 📁 Project Structure
 
 ```
-moviebox-clone/
+AMAKA-clone/
 ├── public/
 │   ├── favicon.ico
 │   ├── index.html
@@ -106,17 +106,17 @@ moviebox-clone/
 
 ### VideoPlayer Component
 - **Direct Streaming**: Supports direct video URLs with authentication
-- **Embedded Player**: MovieBox.ng embedded player support
+- **Embedded Player**: AMAKA.ng embedded player support
 - **Multiple Sources**: Fallback to different video sources
 - **Custom Controls**: Play, pause, volume, fullscreen controls
 - **Responsive**: Adapts to different screen sizes
 
 ### API Service
-- **Multiple Endpoints**: Tries various MovieBox.ng endpoints
+- **Multiple Endpoints**: Tries various AMAKA.ng endpoints
 - **Fallback Strategy**: Uses TMDB and OMDb as backup
 - **Error Handling**: Graceful error handling with user feedback
 - **Caching**: Smart caching for better performance
-- **UTM Tracking**: Tracks user interactions with MovieBox.ng
+- **UTM Tracking**: Tracks user interactions with AMAKA.ng
 
 ### Responsive Design
 - **Mobile First**: Designed for mobile devices first
@@ -126,15 +126,15 @@ moviebox-clone/
 
 ## 🔗 API Integration
 
-### MovieBox.ng Integration
+### AMAKA.ng Integration
 ```javascript
 // Example API call
-const streamingData = await movieBoxAPI.getStreamingUrls(movieId);
+const streamingData = await AMAKAAPI.getStreamingUrls(movieId);
 // Returns: { streamUrl, quality, authInfo, source }
 ```
 
 ### Authentication System
-The app uses MovieBox.ng's authentication system for secure streaming:
+The app uses AMAKA.ng's authentication system for secure streaming:
 - Auth keys are generated for each stream
 - UTM tracking for analytics
 - Fallback to search if direct links fail
@@ -190,7 +190,7 @@ This project is for educational purposes only. It demonstrates web development t
 
 ## 🙏 Acknowledgments
 
-- **MovieBox.ng** - For providing the streaming platform
+- **AMAKA.ng** - For providing the streaming platform
 - **Ant Design** - For the beautiful UI components
 - **TMDB** - For movie database API
 - **React Team** - For the amazing framework
@@ -201,7 +201,7 @@ This project is for educational purposes only. It demonstrates web development t
 
 ### v1.0.0 (Latest)
 - ✅ Initial release
-- ✅ MovieBox.ng integration
+- ✅ AMAKA.ng integration
 - ✅ Responsive design
 - ✅ Video player component
 - ✅ Search functionality
