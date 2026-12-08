@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Input, Card, Row, Col, Layout, Typography, Button, Space, Carousel, Menu, Spin, message } from 'antd';
-import { SearchOutlined, PlayCircleOutlined, StarFilled, HomeOutlined, PlaySquareOutlined, VideoCameraOutlined, BookOutlined, FireOutlined, CalendarOutlined, StarOutlined, HeartOutlined, DownloadOutlined, SettingOutlined } from '@ant-design/icons';
+import { SearchOutlined, PlayCircleOutlined, StarFilled, HomeOutlined, PlaySquareOutlined, FireOutlined, CalendarOutlined, StarOutlined, HeartOutlined, DownloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import AMAKAAPI from '../services/api';
 import './Home.css';

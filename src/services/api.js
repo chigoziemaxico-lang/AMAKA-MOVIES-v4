@@ -1,7 +1,6 @@
 // API service for AMAKA.ng integration with real movie data
 const API_BASE_URL = 'https://AMAKA.ng/api';
 const WEB_BASE_URL = 'https://AMAKA.ng';
-const TMDB_API_KEY = 'demo_key'; // You can get a free API key from TMDB
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 class AMAKAAPI {
@@ -957,7 +956,7 @@ class AMAKAAPI {
   // Get fallback movie details
   getFallbackMovieDetails(id) {
     const allMovies = this.getFallbackData('all');
-    const movie = allMovies.find(m => m.id == id);
+    const movie = allMovies.find(m => Number(m.id) === Number(id));
     
     if (!movie) {
       return {
@@ -1032,4 +1031,5 @@ class AMAKAAPI {
   }
 }
 
-export default new AMAKAAPI();
+const AMAKAAPIInstance = new AMAKAAPI();
+export default AMAKAAPIInstance;
