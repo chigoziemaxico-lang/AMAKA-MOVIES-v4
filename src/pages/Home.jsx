@@ -3,6 +3,7 @@ import { Input, Card, Row, Col, Layout, Typography, Button, Space, Carousel, Men
 import { SearchOutlined, PlayCircleOutlined, StarFilled, HomeOutlined, PlaySquareOutlined, FireOutlined, CalendarOutlined, StarOutlined, HeartOutlined, DownloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import AMAKAAPI from '../services/api';
+import { getAIRecommendations } from '../services/gemini';
 import './Home.css';
 
 const { Header, Content, Sider } = Layout;
@@ -16,6 +17,8 @@ function Home() {
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [latestMovies, setLatestMovies] = useState([]);
   const [tvSeries, setTvSeries] = useState([]);
+  const [aiPicks, setAiPicks] = useState([]);
+  const [aiStatus, setAiStatus] = useState('loading');
 
   // Load data on component mount
   useEffect(() => {
@@ -35,7 +38,15 @@ function Home() {
       setLatestMovies(latest);
       setTvSeries(series);
       setMovies([...trending, ...latest, ...series]);
-      
+
+      // AI picks are a bonus: load in the background, never block the page
+      getAIRecommendations([...trending, ...latest, ...series], 6)
+        .then(({ picks, reason }) => {
+          setAiPicks(picks);
+          setAiStatus(reason === 'ok' ? 'ok' : reason);
+        })
+        .catch(() => setAiStatus('error'));
+
       message.success('Content loaded successfully!');
     } catch (error) {
       console.error('Error loading data:', error);
@@ -273,7 +284,62 @@ function Home() {
           </div>
         ) : (
           <>
-            {/* Trending Now Section */}
+            {/* AI Picks Section */}
+        {!loading && aiStatus !== 'ok' && aiPicks.length === 0 && (
+          <div className="movies-section">
+            <div className="section-header">
+              <Title level={2} className="section-title">✨ Picked for You</Title>
+            </div>
+            <Text style={{ color: 'rgba(255,255,255,0.55)' }}>
+              {aiStatus === 'unconfigured'
+                ? 'AI recommendations are not configured in this environment.'
+                : aiStatus === 'loading'
+                ? 'Finding picks for you...'
+                : 'AI picks are unavailable right now — check back soon.'}
+            </Text>
+          </div>
+        )}
+        {!loading && aiPicks.length > 0 && (
+          <div className="movies-section">
+            <div className="section-header">
+              <Title level={2} className="section-title">✨ Picked for You</Title>
+            </div>
+            <Row gutter={[20, 28]} className="movies-grid">
+              {aiPicks.map(pick => (
+                <Col xs={24} sm={12} md={8} lg={6} xl={6} key={`${pick.title}-${pick.year}`}>
+                  <Link to={`/movie/${encodeURIComponent(pick.title)}`}>
+                    <Card
+                      hoverable
+                      className="movie-card"
+                      cover={
+                        <div className="card-cover">
+                          <img alt={pick.title} src={pick.poster} />
+                          <div className="card-overlay">
+                            <PlayCircleOutlined className="play-icon" />
+                          </div>
+                          <div className="card-type">{pick.type}</div>
+                        </div>
+                      }
+                    >
+                      <div className="card-content">
+                        <Title level={5} className="movie-title">{pick.title}</Title>
+                        <div className="movie-meta">
+                          <Space>
+                            <Text className="movie-year">{pick.year}</Text>
+                            {pick.rating && <Text className="movie-rating">⭐ {pick.rating}</Text>}
+                          </Space>
+                        </div>
+                        <Text className="movie-genre">{pick.reason}</Text>
+                      </div>
+                    </Card>
+                  </Link>
+                </Col>
+              ))}
+            </Row>
+          </div>
+        )}
+
+        {/* Trending Now Section */}
             <div className="movies-section">
               <div className="section-header">
                 <Title level={2} className="section-title">🔥 Trending Now</Title>

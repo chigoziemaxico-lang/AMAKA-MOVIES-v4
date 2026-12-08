@@ -478,6 +478,51 @@ class AMAKAAPI {
 
   // Get movie/series details
   async getMovieDetails(id) {
+    // AI picks link by title instead of numeric id — resolve via TMDB search
+    const idIsNumeric = !Number.isNaN(Number(id));
+    if (!idIsNumeric) {
+      try {
+        const title = decodeURIComponent(String(id));
+        if (TMDB_API_KEY) {
+          const searchRes = await fetch(
+            `${TMDB_BASE_URL}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`
+          );
+          if (searchRes.ok) {
+            const searchData = await searchRes.json();
+            const hit = searchData.results?.find(r => r.media_type === 'movie' || r.media_type === 'tv');
+            if (hit) {
+              const typePath = hit.media_type === 'tv' ? 'tv' : 'movie';
+              const detailRes = await fetch(
+                `${TMDB_BASE_URL}/${typePath}/${hit.id}?api_key=${TMDB_API_KEY}&append_to_response=credits`
+              );
+              if (detailRes.ok) {
+                return this.formatMovieDetails({ ...await detailRes.json(), media_type: hit.media_type });
+              }
+            }
+          }
+        }
+        // TMDB unavailable — return a minimal card from the title itself
+        return {
+          id: id,
+          title: title,
+          year: 2024,
+          rating: '7.0',
+          runtime: 120,
+          genre: ['Recommended'],
+          overview: 'Details are being loaded from external sources.',
+          poster: 'https://image.tmdb.org/t/p/w500/default.jpg',
+          backdrop: 'https://image.tmdb.org/t/p/w1280/default.jpg',
+          cast: [],
+          director: 'Unknown',
+          type: 'Movie',
+          language: 'EN',
+        };
+      } catch (error) {
+        console.error('Title-based detail lookup failed:', error);
+        return this.getFallbackMovieDetails(0);
+      }
+    }
+
     try {
       const endpoints = [
         `${this.baseURL}/movie/${id}`,
