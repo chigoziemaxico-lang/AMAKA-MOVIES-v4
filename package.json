@@ -28,11 +28,12 @@
     "url": "https://github.com/yourusername/AMAKA-clone/issues"
   },
   "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@supabase/supabase-js": "^2.120.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
-    "@ant-design/icons": "^5.6.1",
     "antd": "^5.26.5",
     "axios": "^1.10.0",
     "react": "^19.1.0",

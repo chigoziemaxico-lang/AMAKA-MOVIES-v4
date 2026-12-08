@@ -116,7 +116,7 @@ function Home() {
         {
           key: 'favourites',
           icon: <HeartOutlined />,
-          label: 'Favourites',
+          label: <Link to="/watchlist">Favourites</Link>,
         },
         {
           key: 'downloaded',

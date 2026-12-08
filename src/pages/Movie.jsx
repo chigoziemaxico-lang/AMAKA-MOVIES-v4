@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Layout, Button, Typography, Space, Tag, Spin, message } from "antd";
-import { ArrowLeftOutlined, PlayCircleOutlined, StarFilled } from '@ant-design/icons';
+import { ArrowLeftOutlined, PlayCircleOutlined, StarFilled, PlusOutlined, CheckOutlined } from '@ant-design/icons';
 import VideoPlayer from '../components/VideoPlayer';
 import AMAKAAPI from '../services/api';
+import { addToWatchlist, removeFromWatchlist, isInWatchlist } from '../services/watchlist';
 import './Movie.css';
 
 const { Header, Content } = Layout;
@@ -16,17 +17,33 @@ function Movie() {
     const [loading, setLoading] = useState(true);
     const [showPlayer, setShowPlayer] = useState(false);
     const [streamData, setStreamData] = useState(null);
+    const [providers, setProviders] = useState([]);
+    const [enrichment, setEnrichment] = useState(null);
+    const [inWatchlist, setInWatchlist] = useState(false);
 
     useEffect(() => {
         loadMovieDetails();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [id]);
 
     const loadMovieDetails = async () => {
         setLoading(true);
+        setProviders([]);
+        setEnrichment(null);
         try {
             const movieDetails = await AMAKAAPI.getMovieDetails(id);
             if (movieDetails) {
                 setMovie(movieDetails);
+
+                // Enrich with OMDb metadata and Watchmode providers in parallel
+                const [omdb, watchmode, saved] = await Promise.all([
+                    AMAKAAPI.getOMDbDetails(movieDetails.title, movieDetails.year),
+                    AMAKAAPI.getWatchmodeProviders(movieDetails.title, movieDetails.year),
+                    isInWatchlist(movieDetails.title, String(movieDetails.year || '')),
+                ]);
+                if (omdb) setEnrichment(omdb);
+                if (watchmode) setProviders(watchmode.providers || []);
+                setInWatchlist(Boolean(saved));
             } else {
                 // Fallback to mock data if API fails
                 const mockMovie = mockMovieDetails[parseInt(id)];
@@ -50,6 +67,33 @@ function Movie() {
             }
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleWatchlistToggle = async () => {
+        if (!movie) return;
+        try {
+            if (inWatchlist) {
+                await removeFromWatchlist(movie.title, String(movie.year || ''));
+                setInWatchlist(false);
+                message.success(`Removed "${movie.title}" from your watchlist`);
+            } else {
+                await addToWatchlist({
+                    title: movie.title,
+                    year: movie.year,
+                    type: movie.type,
+                    poster: movie.poster,
+                    tmdbId: enrichment?.tmdbId || id,
+                    imdbId: enrichment?.imdbId,
+                    traktSlug: movie.traktSlug,
+                    watchmodeTitleId: providers.length ? movie.watchmodeTitleId : null,
+                });
+                setInWatchlist(true);
+                message.success(`Added "${movie.title}" to your watchlist`);
+            }
+        } catch (error) {
+            console.error('Watchlist update failed:', error);
+            message.error('Could not update watchlist. Please try again.');
         }
     };
 
@@ -470,12 +514,33 @@ function Movie() {
                                         >
                                             ▶ WATCH NOW
                                         </Button>
+                                        <Button
+                                            size="large"
+                                            icon={inWatchlist ? <CheckOutlined /> : <PlusOutlined />}
+                                            onClick={handleWatchlistToggle}
+                                        >
+                                            {inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}
+                                        </Button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                {/* Streaming providers (Watchmode) */}
+                {providers.length > 0 && (
+                    <div className="providers-section" style={{ padding: '24px 32px' }}>
+                        <Title level={4} style={{ color: 'white', marginBottom: 12 }}>Where to Watch</Title>
+                        <Space wrap size={16}>
+                            {providers.map(p => (
+                                <Tag key={p.name} style={{ fontSize: 13, padding: '6px 12px' }}>
+                                    {p.name} · {p.kind === 'sub' ? 'Subscription' : p.kind === 'rent' ? 'Rent' : p.kind === 'buy' ? 'Buy' : 'Free'}
+                                </Tag>
+                            ))}
+                        </Space>
+                    </div>
+                )}
 
                 {/* Video Player Section */}
                 {showPlayer && streamData && (
@@ -512,7 +577,37 @@ function Movie() {
                             <Text strong>Genre:</Text>
                             <Text>{movie.genre.join(', ')}</Text>
                         </div>
+                        {enrichment?.imdbRating && (
+                            <div className="info-item">
+                                <Text strong>IMDb Rating:</Text>
+                                <Text>{enrichment.imdbRating}/10</Text>
+                            </div>
+                        )}
+                        {enrichment?.runtime && (
+                            <div className="info-item">
+                                <Text strong>Runtime:</Text>
+                                <Text>{enrichment.runtime}</Text>
+                            </div>
+                        )}
+                        {enrichment?.rated && (
+                            <div className="info-item">
+                                <Text strong>Rated:</Text>
+                                <Text>{enrichment.rated}</Text>
+                            </div>
+                        )}
+                        {enrichment?.country && (
+                            <div className="info-item">
+                                <Text strong>Country:</Text>
+                                <Text>{enrichment.country}</Text>
+                            </div>
+                        )}
                     </div>
+                    {enrichment?.plot && (
+                        <div style={{ marginTop: 16 }}>
+                            <Text strong style={{ color: 'white' }}>Plot (from OMDb): </Text>
+                            <Text style={{ color: 'rgba(255,255,255,0.75)' }}>{enrichment.plot}</Text>
+                        </div>
+                    )}
                 </div>
             </Content>
         </Layout>

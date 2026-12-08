@@ -873,6 +873,133 @@ class AMAKAAPI {
     return {};
   }
 
+  // Look up where a title is streaming via Watchmode (search by name, then fetch sources)
+  async getWatchmodeProviders(title, year) {
+    if (!WATCHMODE_API_KEY) return null;
+    try {
+      const cleanTitle = title.replace(/\[.*?\]/g, '').trim();
+      const searchRes = await fetch(
+        `${WATCHMODE_BASE_URL}/search-name/?apiKey=${WATCHMODE_API_KEY}&search_field=name&search_value=${encodeURIComponent(cleanTitle)}`
+      );
+      if (!searchRes.ok) return null;
+      const matches = await searchRes.json();
+      if (!Array.isArray(matches) || matches.length === 0) return null;
+
+      const match = year
+        ? matches.find(m => String(m.year) === String(year)) || matches[0]
+        : matches[0];
+
+      const sourcesRes = await fetch(
+        `${WATCHMODE_BASE_URL}/title/${match.id}/sources/?apiKey=${WATCHMODE_API_KEY}`
+      );
+      if (!sourcesRes.ok) return null;
+      const sources = await sourcesRes.json();
+      if (!Array.isArray(sources) || sources.length === 0) return null;
+
+      // Deduplicate by provider name, preferring US region entries
+      const byProvider = {};
+      for (const s of sources) {
+        if (s.region && s.region !== 'US') continue;
+        const existing = byProvider[s.name];
+        if (!existing || s.type === 'sub') byProvider[s.name] = s;
+      }
+
+      return {
+        watchmodeTitleId: match.id,
+        providers: Object.values(byProvider).map(s => ({
+          name: s.name,
+          kind: s.type, // sub (subscription), rent, buy, free
+          logo: s.logo_100px || null,
+          url: s.web_url || null,
+        })),
+      };
+    } catch (error) {
+      console.log('Watchmode provider lookup failed:', error.message);
+      return null;
+    }
+  }
+
+  // Fetch enriched metadata from OMDb (plot, IMDb rating, runtime, director, cast)
+  async getOMDbDetails(title, year) {
+    if (!OMDB_API_KEY) return null;
+    try {
+      const cleanTitle = title.replace(/\[.*?\]/g, '').trim();
+      const params = new URLSearchParams({
+        t: cleanTitle,
+        plot: 'full',
+        apikey: OMDB_API_KEY,
+      });
+      if (year) params.set('y', String(year));
+      const res = await fetch(`${OMDB_BASE_URL}?${params.toString()}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data.Response === 'False') return null;
+      return {
+        imdbId: data.imdbID || null,
+        imdbRating: data.imdbRating || null,
+        rated: data.Rated || null,
+        runtime: data.Runtime || null,
+        genre: data.Genre ? data.Genre.split(', ') : null,
+        director: data.Director && data.Director !== 'N/A' ? data.Director : null,
+        cast: data.Actors && data.Actors !== 'N/A' ? data.Actors.split(', ') : null,
+        plot: data.Plot && data.Plot !== 'N/A' ? data.Plot : null,
+        poster: data.Poster && data.Poster !== 'N/A' ? data.Poster : null,
+        country: data.Country || null,
+        language: data.Language || null,
+      };
+    } catch (error) {
+      console.log('OMDb details lookup failed:', error.message);
+      return null;
+    }
+  }
+
+  // Fetch a Trakt user's public watchlist (movies + shows) using the client ID
+  async getTraktWatchlist(username) {
+    if (!TRAKT_CLIENT_ID || !username) return [];
+    try {
+      const res = await fetch(
+        `${TRAKT_BASE_URL}/users/${encodeURIComponent(username)}/watchlist/movies,shows?extended=full`,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'trakt-api-version': '2',
+            'trakt-api-key': TRAKT_CLIENT_ID,
+          },
+        }
+      );
+      if (!res.ok) {
+        console.log(`Trakt watchlist fetch failed (${res.status})`);
+        return [];
+      }
+      const entries = await res.json();
+      if (!Array.isArray(entries)) return [];
+
+      return entries.map(entry => {
+        const item = entry.movie || entry.show || {};
+        const ids = item.ids || {};
+        return {
+          id: ids.tmdb || ids.imdb || ids.slug,
+          tmdbId: ids.tmdb ? String(ids.tmdb) : null,
+          imdbId: ids.imdb || null,
+          traktSlug: ids.slug || null,
+          title: item.title || 'Unknown Title',
+          year: item.year ? String(item.year) : null,
+          type: entry.movie ? 'Movie' : 'Series',
+          overview: item.overview || 'Synced from Trakt watchlist.',
+          rating: item.rating ? String(item.rating) : '8.0',
+          genre: (item.genres || ['drama']).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(', '),
+          genreArray: (item.genres || ['drama']).map(g => g.charAt(0).toUpperCase() + g.slice(1)),
+          poster: 'https://image.tmdb.org/t/p/w500/default.jpg',
+          backdrop: 'https://image.tmdb.org/t/p/w1280/default.jpg',
+          language: 'EN',
+        };
+      });
+    } catch (error) {
+      console.log('Trakt watchlist sync failed:', error.message);
+      return [];
+    }
+  }
+
   // Format movie data to match our component structure
   formatMovieData(data) {
     if (!Array.isArray(data)) return [];

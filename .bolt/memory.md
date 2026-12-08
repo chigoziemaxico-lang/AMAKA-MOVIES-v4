@@ -2,8 +2,9 @@
 
 ## Product intent & audience
 
-- Movie browsing app (AMAKA-style clone): Home page and Movie detail pages (`/movie/:id`), client-side routed SPA.
-- Content sourced by scraping public sources with a bundled-data fallback plus live API integrations (TMDB, OMDb, Watchmode, Trakt, TVMaze); no custom backend.
+- Movie browsing app (AMAKA-style clone): Home, Movie detail (`/movie/:id`), and new Watchlist pages, client-side routed SPA.
+- Content via scraping fallback plus live APIs (TMDB, OMDb, Watchmode, Trakt, TVMaze); no custom backend, client-only app.
+- Watchlist feature: pull any Trakt username's public watchlist into the app; items kept as movie/series cards with Trakt/TMDB/IMDb IDs for cross-referencing; duplicates skipped.
 
 ## Brand personality & voice
 
@@ -11,26 +12,24 @@
 
 ## Visual design & UX direction
 
-- Built with React 19 + Ant Design, including `@ant-design/icons` used across all pages.
-- CRA-based toolchain; keep existing layout/components intact during repairs.
+- React 19 + Ant Design (`@ant-design/icons` throughout); CRA toolchain; keep existing layout/components intact.
+- New UI patterns: "Where to Watch" provider tags under the video player (section hidden when no match); "Add to Watchlist" button on movie pages; watchlist shown as cards; sidebar link exposes Watchlist page.
+- Detail pages merge OMDb enrichment (IMDb rating, content rating, runtime, country, plot) into the existing About section.
 
 ## Decisions, constraints & rationale
 
-- Toolchain: CRA React 19; scripts: dev, build, lint, preview, serve, deploy, analyze, clean — all build/serve scripts point at `dist`.
-- Build output moved to `dist/` via CRA's supported `BUILD_PATH` (user explicitly requested "dist" folder); `.gitignore` excludes `dist`.
-- Added `vercel.json` SPA rewrite to `index.html` for deep links (e.g. `/movie/5`); removed hardcoded GitHub Pages `homepage` path.
-- Central env config at `src/config.js` reads all six keys (CRA requires `REACT_APP_` prefix): TMDB, TVMaze, OMDb, Watchmode, Gemini, Trakt. Keys live in `.env`; `.env.example` documents them.
-- API service now uses real keys: TMDB is preferred source for trending/movies, OMDb and Watchmode as fallbacks; TV series fetch from Trakt (client ID in header) and TVMaze; OMDb calls now send the API key (previously omitted).
-- All six keys are exposed in the browser bundle — unavoidable in a client-only app; user was warned.
-- Gemini and TVMaze keys are loaded but not yet powering any feature.
-- Build passes cleanly; only benign lint warnings remain.
-- `src/utils/legalVideoSources.js` is empty/unused; left in place.
-- User's env-config message was cut off mid-sentence after "Update the build command—"; only the clear parts were implemented.
+- Toolchain: CRA React 19; build outputs to `dist/` via `BUILD_PATH` (user-requested); scripts build/serve/preview all target `dist`; `vercel.json` SPA rewrite for deep links; GitHub Pages `homepage` removed.
+- Env config centralized in `src/config.js` (CRA `REACT_APP_` prefix): TMDB, TVMaze, OMDb, Watchmode, Gemini, Trakt; `.env.example` documents them. All keys exposed in browser bundle — inherent to client-only; user warned.
+- New integrations (all in `src/services/api.js`): Watchmode provider lookup by title/ID mapping for streaming sources; OMDb enriched details (API key now sent); Trakt watchlist fetch by public username (client ID in header). TMDB remains primary source; OMDb/Watchmode as fallbacks — all pre-existing fallbacks kept intact.
+- Watchlist persistence: new Supabase table (verified live with correct access rules); Supabase client reads env vars with graceful localStorage-only fallback when `SUPABASE_*` values aren't exposed to the app — auto-switches to cloud sync once they are, no code change.
+- Gemini and TVMaze keys still loaded but unused.
+- Build passes cleanly to `dist/`; only benign lint warnings remain.
+- Publishing cannot be done by the assistant; user must click Publish in Bolt to host at `bolt.host` and must add all env vars (including Supabase) in hosting settings since local `.env` isn't deployed.
 
 ## Open questions & assumptions
 
-- User's cut-off instruction about updating the build command — the remaining intent is unknown.
-- Whether an AI feature should be wired up using the Gemini key (currently unused).
-- TVMaze key is loaded but unused in features — confirm intended use (TVMaze API is typically keyless).
-- Assume Vercel-style SPA deployment; user must also add the six env vars in the hosting provider's settings since local `.env` isn't deployed.
-- Whether the unused empty utils file should be removed.
+- Earlier user message was cut off mid-sentence after "Update the build command—"; remaining intent unknown (build-to-`dist` was implemented as the clear part).
+- Whether an AI feature should be wired up using the Gemini key (unused).
+- TVMaze key unused — confirm intended use (TVMaze API is typically keyless).
+- Confirm Supabase env vars will be added in hosting settings so watchlist syncs to cloud instead of localStorage.
+- `src/utils/legalVideoSources.js` still empty/unused; whether to remove it.
