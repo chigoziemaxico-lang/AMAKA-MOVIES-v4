@@ -1,7 +1,19 @@
 // API service for AMAKA.ng integration with real movie data
+import { API_KEYS, API_BASE_URLS } from '../config';
+
 const API_BASE_URL = 'https://AMAKA.ng/api';
 const WEB_BASE_URL = 'https://AMAKA.ng';
-const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+const TMDB_BASE_URL = API_BASE_URLS.TMDB;
+const OMDB_BASE_URL = API_BASE_URLS.OMDB;
+const TVMAZE_BASE_URL = API_BASE_URLS.TVMAZE;
+const WATCHMODE_BASE_URL = API_BASE_URLS.WATCHMODE;
+const TRAKT_BASE_URL = API_BASE_URLS.TRAKT;
+const TMDB_API_KEY = API_KEYS.TMDB;
+const TVMAZE_API_KEY = API_KEYS.TVMAZE;
+const OMDB_API_KEY = API_KEYS.OMDB;
+const WATCHMODE_API_KEY = API_KEYS.WATCHMODE;
+const GEMINI_API_KEY = API_KEYS.GEMINI;
+const TRAKT_CLIENT_ID = API_KEYS.TRAKT;
 
 class AMAKAAPI {
   constructor() {
@@ -201,9 +213,22 @@ class AMAKAAPI {
 
   // Fetch real movie data from public APIs
   async fetchRealMovieData(type) {
+    // Try TMDB first (preferred source)
     try {
-      // Try OMDb API (no key required for basic usage)
-      const omdbResponse = await fetch(`https://www.omdbapi.com/?s=movie&type=movie&y=2024`);
+      if (TMDB_API_KEY) {
+        const tmdbRes = await fetch(`${TMDB_BASE_URL}/${type === 'series' ? 'tv' : 'movie'}/popular?api_key=${TMDB_API_KEY}&page=1`);
+        if (tmdbRes.ok) {
+          const data = await tmdbRes.json();
+          if (data.results?.length) return this.formatMovieData(data.results);
+        }
+      }
+    } catch (error) {
+      console.log('TMDB API failed:', error);
+    }
+
+    // Try OMDb API (key from environment)
+    try {
+      const omdbResponse = await fetch(`${OMDB_BASE_URL}?s=movie&type=movie&y=2024&apikey=${OMDB_API_KEY}`);
       if (omdbResponse.ok) {
         const data = await omdbResponse.json();
         if (data.Search) {
@@ -214,7 +239,106 @@ class AMAKAAPI {
       console.log('OMDb API failed:', error);
     }
 
+    // Try Watchmode streaming-source data (key from environment)
+    try {
+      if (WATCHMODE_API_KEY) {
+        const wmRes = await fetch(`${WATCHMODE_BASE_URL}/list-title-details/?apiKey=${WATCHMODE_API_KEY}`);
+        if (wmRes.ok) {
+          const data = await wmRes.json();
+          if (Array.isArray(data) && data.length) {
+            return this.formatWatchmodeData(data.slice(0, 12));
+          }
+        }
+      }
+    } catch (error) {
+      console.log('Watchmode API failed:', error);
+    }
+
     return [];
+  }
+
+  // Fetch real TV series data from Trakt and TVMaze
+  async fetchSeriesData() {
+    try {
+      if (TRAKT_CLIENT_ID) {
+        const traktRes = await fetch(`${TRAKT_BASE_URL}/shows/popular?limit=20`, {
+          headers: {
+            'Content-Type': 'application/json',
+            'trakt-api-version': '2',
+            'trakt-api-key': TRAKT_CLIENT_ID,
+          },
+        });
+        if (traktRes.ok) {
+          const shows = await traktRes.json();
+          if (shows.length) return this.formatTraktData(shows);
+        }
+      }
+    } catch (error) {
+      console.log('Trakt API failed:', error);
+    }
+
+    try {
+      const tvmazeRes = await fetch(`${TVMAZE_BASE_URL}/shows?page=1`);
+      if (tvmazeRes.ok) {
+        const shows = await tvmazeRes.json();
+        if (shows.length) return this.formatTVMazeData(shows);
+      }
+    } catch (error) {
+      console.log('TVMaze API failed:', error);
+    }
+
+    return [];
+  }
+
+  // Format Trakt shows to our structure
+  formatTraktData(shows) {
+    return shows.slice(0, 12).map((show, index) => ({
+      id: 100 + index,
+      title: show.title,
+      year: show.year?.toString() || '2024',
+      rating: String(show.rating || '8.0'),
+      genre: (show.genres || ['drama']).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(', '),
+      genreArray: (show.genres || ['drama']).map(g => g.charAt(0).toUpperCase() + g.slice(1)),
+      poster: 'https://image.tmdb.org/t/p/w500/default.jpg',
+      backdrop: 'https://image.tmdb.org/t/p/w1280/default.jpg',
+      type: 'Series',
+      overview: show.overview || 'Popular series from Trakt.',
+      language: 'EN'
+    }));
+  }
+
+  // Format TVMaze shows to our structure
+  formatTVMazeData(shows) {
+    return shows.slice(0, 12).map((show, index) => ({
+      id: 200 + index,
+      title: show.name,
+      year: show.premiered ? show.premiered.slice(0, 4) : '2024',
+      rating: String(show.rating?.average || '8.0'),
+      genre: (show.genres || ['Drama']).join(', '),
+      genreArray: show.genres || ['Drama'],
+      poster: show.image?.medium?.replace('http://', 'https://') || 'https://image.tmdb.org/t/p/w500/default.jpg',
+      backdrop: show.image?.original?.replace('http://', 'https://') || 'https://image.tmdb.org/t/p/w1280/default.jpg',
+      type: 'Series',
+      overview: show.summary ? show.summary.replace(/<[^>]*>/g, '') : 'Popular series from TVMaze.',
+      language: (show.language || 'EN').toUpperCase().slice(0, 2)
+    }));
+  }
+
+  // Format Watchmode titles to our structure
+  formatWatchmodeData(titles) {
+    return titles.map((item, index) => ({
+      id: 300 + index,
+      title: item.name || item.title || 'Unknown Title',
+      year: item.year?.toString() || '2024',
+      rating: String(item.user_rating || item.tmdb_rating || '7.5'),
+      genre: 'Action, Drama',
+      genreArray: ['Action', 'Drama'],
+      poster: item.image_url || 'https://image.tmdb.org/t/p/w500/default.jpg',
+      backdrop: item.backdrop_path || 'https://image.tmdb.org/t/p/w1280/default.jpg',
+      type: item.type === 'tv_series' ? 'Series' : 'Movie',
+      overview: item.plot || 'Streaming title from Watchmode.',
+      language: 'EN'
+    }));
   }
 
   // Format OMDb data to our structure
@@ -279,8 +403,17 @@ class AMAKAAPI {
       }
 
       try {
+        const seriesData = await this.fetchSeriesData();
+        if (seriesData.length > 0) {
+          return seriesData;
+        }
+      } catch (error) {
+        console.log('Trakt/TVMaze sources failed:', error.message);
+      }
+
+      try {
         // Try to get series data from alternative sources
-        const omdbResponse = await fetch(`https://www.omdbapi.com/?s=series&type=series&y=2024`);
+        const omdbResponse = await fetch(`${OMDB_BASE_URL}?s=series&type=series&y=2024&apikey=${OMDB_API_KEY}`);
         if (omdbResponse.ok) {
           const data = await omdbResponse.json();
           if (data.Search) {

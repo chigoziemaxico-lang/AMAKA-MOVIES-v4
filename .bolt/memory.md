@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Movie browsing app (AMAKA-style clone): Home page and Movie detail pages (`/movie/:id`), client-side routed SPA.
-- Content sourced by scraping public sources with a bundled-data fallback; no backend or API keys currently required.
+- Content sourced by scraping public sources with a bundled-data fallback plus live API integrations (TMDB, OMDb, Watchmode, Trakt, TVMaze); no custom backend.
 
 ## Brand personality & voice
 
@@ -16,16 +16,21 @@
 
 ## Decisions, constraints & rationale
 
-- Toolchain: CRA React 19; scripts: dev, build, lint, preview.
-- Removed hardcoded `homepage` GitHub Pages path so assets resolve at site root on any host (prevented blank screen).
-- Added `vercel.json` SPA rewrite to `index.html` for deep links (e.g. `/movie/5`).
-- Fixed invalid `package.json` (stray literal `\n`) and added missing `@ant-design/icons` dependency.
-- Build passes cleanly; only benign lint warnings (hook deps, one intentionally kept state variable) remain.
-- `src/utils/legalVideoSources.js` is empty and unused; left in place, safe to delete.
-- TMDB API key exists only as placeholder comments in the API service — no env vars to configure.
+- Toolchain: CRA React 19; scripts: dev, build, lint, preview, serve, deploy, analyze, clean — all build/serve scripts point at `dist`.
+- Build output moved to `dist/` via CRA's supported `BUILD_PATH` (user explicitly requested "dist" folder); `.gitignore` excludes `dist`.
+- Added `vercel.json` SPA rewrite to `index.html` for deep links (e.g. `/movie/5`); removed hardcoded GitHub Pages `homepage` path.
+- Central env config at `src/config.js` reads all six keys (CRA requires `REACT_APP_` prefix): TMDB, TVMaze, OMDb, Watchmode, Gemini, Trakt. Keys live in `.env`; `.env.example` documents them.
+- API service now uses real keys: TMDB is preferred source for trending/movies, OMDb and Watchmode as fallbacks; TV series fetch from Trakt (client ID in header) and TVMaze; OMDb calls now send the API key (previously omitted).
+- All six keys are exposed in the browser bundle — unavoidable in a client-only app; user was warned.
+- Gemini and TVMaze keys are loaded but not yet powering any feature.
+- Build passes cleanly; only benign lint warnings remain.
+- `src/utils/legalVideoSources.js` is empty/unused; left in place.
+- User's env-config message was cut off mid-sentence after "Update the build command—"; only the clear parts were implemented.
 
 ## Open questions & assumptions
 
-- Assume Vercel-style SPA deployment; confirm if a different host is intended.
-- Whether TMDB integration will be activated later (placeholders exist) — would need an API key then.
+- User's cut-off instruction about updating the build command — the remaining intent is unknown.
+- Whether an AI feature should be wired up using the Gemini key (currently unused).
+- TVMaze key is loaded but unused in features — confirm intended use (TVMaze API is typically keyless).
+- Assume Vercel-style SPA deployment; user must also add the six env vars in the hosting provider's settings since local `.env` isn't deployed.
 - Whether the unused empty utils file should be removed.
